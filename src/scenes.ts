@@ -52,9 +52,9 @@ export const heroScenes: ScrollScrubScene[] = [
     label: "Digital world",
     title: "We unlock the digital world",
     body: "Strategy, design and media working as one.",
-    ...film("hero-03"),
+    ...film("city-v3"),
     align: "left",
-    scroll: 2.9,
+    scroll: 2.4,
   },
 ];
 

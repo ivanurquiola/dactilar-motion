@@ -197,7 +197,14 @@ export function Work() {
       <div className="dc-reel__stage">
         {CASES.map((c, i) => (
           <figure className="dc-reel__slide" key={c.name} style={{ "--i": i } as Vars} aria-hidden="true">
-            <img alt="" decoding="async" loading={i === 0 ? "eager" : "lazy"} src={`assets/work/${c.img}.jpg`} />
+            <img
+              alt=""
+              decoding="async"
+              loading={i === 0 ? "eager" : "lazy"}
+              sizes="100vw"
+              src={`assets/work/${c.img}.jpg`}
+              srcSet={`assets/work/${c.img}.jpg 880w, assets/work/${c.img}-hd.jpg 2200w`}
+            />
           </figure>
         ))}
         <div className="dc-reel__shade" aria-hidden="true" />

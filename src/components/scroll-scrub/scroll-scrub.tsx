@@ -479,7 +479,7 @@ export function ScrollScrub({
           continue;
         }
 
-        segment.current += (segment.target - segment.current) * (isMobile() ? 0.38 : 0.2);
+        segment.current += (segment.target - segment.current) * (isMobile() ? 0.38 : 0.28);
         const targetTime =
           clamp(segment.current, 0, 0.999) * (video.duration || 1);
         const epsilon = isMobile() ? 0.02 : 0.008;
