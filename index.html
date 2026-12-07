@@ -7,13 +7,13 @@
     <meta name="description" content="Dactilar is a digital agency: branding, strategy, design, media buying and community management. A full marketing department at your service." />
     <meta property="og:title" content="Dactilar · Digital Agency" />
     <meta property="og:description" content="Strategies that make an impact. Transforming ideas into unique digital experiences." />
-    <meta property="og:image" content="assets/film/hero-01-poster.jpg" />
+    <meta property="og:image" content="assets/film/hero-01-hd-poster.jpg" />
     <meta name="theme-color" content="#20124d" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preload" href="fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/film/hero-01-mobile-poster.jpg" as="image" media="(max-width: 860px)" />
-    <link rel="preload" href="assets/film/hero-01-poster.jpg" as="image" media="(min-width: 861px)" />
+    <link rel="preload" href="assets/film/hero-01-hd-mobile-poster.jpg" as="image" media="(max-width: 860px)" />
+    <link rel="preload" href="assets/film/hero-01-hd-poster.jpg" as="image" media="(min-width: 861px)" />
 
     <style>
       html,body{margin:0;background:#20124d}
@@ -67,7 +67,7 @@
         var bump = function (v) { target = Math.max(target, v); };
         var small = matchMedia("(max-width: 860px)").matches;
         var img = new Image(); img.onload = img.onerror = function () { bump(0.55); };
-        img.src = "assets/film/" + (small ? "hero-01-mobile-poster.jpg" : "hero-01-poster.jpg");
+        img.src = "assets/film/" + (small ? "hero-01-hd-mobile-poster.jpg" : "hero-01-hd-poster.jpg");
         if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('40px "Bebas Neue"'), document.fonts.load('16px "Poppins"')]).then(function () { bump(0.8); }, function () { bump(0.8); });
         else bump(0.8);
         addEventListener("load", function () { bump(1); });
