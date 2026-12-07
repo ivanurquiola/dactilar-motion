@@ -137,7 +137,9 @@ for n, frame in enumerate(frames()):
         cv2.circle(layer, head, 3, c.tolist(), -1, cv2.LINE_AA)
     alive &= ~off
 
-    glow = layer + cv2.GaussianBlur(layer, (0, 0), 5) * 1.6
+    # Car dots only on the aerial view: fade them out as the camera reaches street level.
+    street = min(1.0, max(0.0, (184 - n) / 16))
+    glow = (layer + cv2.GaussianBlur(layer, (0, 0), 5) * 1.6) * street
     outf = np.clip(frame.astype(np.float32) + glow * 0.85, 0, 255).astype(np.uint8)
     if preview:
         if n in (20, 60, 100, 180, 260):
