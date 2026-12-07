@@ -54,7 +54,7 @@ export const heroScenes: ScrollScrubScene[] = [
     body: "Strategy, design and media working as one.",
     ...film("hero-03"),
     align: "left",
-    scroll: 2.6,
+    scroll: 2.9,
   },
 ];
 
