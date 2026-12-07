@@ -1,0 +1,24 @@
+{
+  "name": "dactilar-motion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && cd dist && touch .nojekyll && git init -q -b gh-pages && git add -A && git commit -qm Deploy && git push -q -f https://github.com/ivanurquiola/dactilar-motion.git gh-pages && rm -rf .git"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.0.0",
+    "typescript": "^5.6.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@fontsource/poppins": "^5.0.0",
+    "@fontsource/bebas-neue": "^5.0.0"
+  }
+}
