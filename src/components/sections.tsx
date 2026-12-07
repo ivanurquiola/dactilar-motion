@@ -114,9 +114,9 @@ export function Services() {
               <div className="dc-service__media">
                 <LoopVideo
                   className="dc-service__video"
-                  mobileSrc={`assets/loops/${s.clip}-mobile.mp4`}
-                  poster={`assets/loops/${s.clip}.jpg`}
-                  src={`assets/loops/${s.clip}.mp4`}
+                  mobileSrc={`assets/loops/${s.clip}-hd-mobile.mp4`}
+                  poster={`assets/loops/${s.clip}-hd.webp`}
+                  src={`assets/loops/${s.clip}-hd.mp4`}
                 />
               </div>
               <div className="dc-service__copy">
@@ -202,8 +202,8 @@ export function Work() {
               decoding="async"
               loading={i === 0 ? "eager" : "lazy"}
               sizes="100vw"
-              src={`assets/work/${c.img}.jpg`}
-              srcSet={`assets/work/${c.img}.jpg 880w, assets/work/${c.img}-hd.jpg 2200w`}
+              src={`assets/work/${c.img}-1400.webp`}
+              srcSet={`assets/work/${c.img}-800.webp 800w, assets/work/${c.img}-1400.webp 1400w, assets/work/${c.img}-2200.webp 2200w`}
             />
           </figure>
         ))}

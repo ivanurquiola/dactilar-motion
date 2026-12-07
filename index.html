@@ -63,7 +63,7 @@
         var ld = document.getElementById("ld"), cnt = ld.querySelector(".ld-count");
         document.documentElement.classList.add("ld-lock");
         var seen = false; try { seen = sessionStorage.getItem("dc-ld") === "1"; sessionStorage.setItem("dc-ld", "1"); } catch (e) {}
-        var t0 = performance.now(), minMs = seen ? 500 : 1500, maxMs = 6000, target = 0.12, shown = 0, finished = false;
+        var t0 = performance.now(), minMs = seen ? 500 : 1500, maxMs = 4500, target = 0.12, shown = 0, finished = false;
         var bump = function (v) { target = Math.max(target, v); };
         var small = matchMedia("(max-width: 860px)").matches;
         var img = new Image(); img.onload = img.onerror = function () { bump(0.55); };

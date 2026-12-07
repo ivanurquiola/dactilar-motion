@@ -13,7 +13,7 @@ import numpy as np
 
 hero, fly, out = sys.argv[1], sys.argv[2], sys.argv[3]
 preview = len(sys.argv) > 4
-W, H = 1280, 720
+W, H = 1920, 1080
 w, h = 640, 360  # analysis scale
 rng = np.random.default_rng(7)
 
@@ -133,13 +133,13 @@ for n, frame in enumerate(frames()):
         c = COLORS[col[i]] * fade[i]
         head = (int(px[i] * k), int(py[i] * k))
         tail = (int((px[i] - hx[i] * 7) * k), int((py[i] - hy[i] * 7) * k))
-        cv2.line(layer, tail, head, (c * 0.35).tolist(), 2, cv2.LINE_AA)
-        cv2.circle(layer, head, 3, c.tolist(), -1, cv2.LINE_AA)
+        cv2.line(layer, tail, head, (c * 0.35).tolist(), 3, cv2.LINE_AA)
+        cv2.circle(layer, head, 4, c.tolist(), -1, cv2.LINE_AA)
     alive &= ~off
 
     # Car dots only on the aerial view: fade them out as the camera reaches street level.
     street = min(1.0, max(0.0, (184 - n) / 16))
-    glow = (layer + cv2.GaussianBlur(layer, (0, 0), 5) * 1.6) * street
+    glow = (layer + cv2.GaussianBlur(layer, (0, 0), 7) * 1.6) * street
     outf = np.clip(frame.astype(np.float32) + glow * 0.85, 0, 255).astype(np.uint8)
     if preview:
         if n in (20, 60, 100, 180, 260):
