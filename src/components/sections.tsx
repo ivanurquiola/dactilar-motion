@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
+import { CONTACT } from "./contact-data";
 import { Globe } from "./globe";
 import { LoopVideo, reducedMotion, useInView, useReveal, useScrollVar } from "./motion";
 
@@ -165,76 +166,102 @@ function CountUp({ to, prefix = "", suffix = "", ms = 1400 }: { to: number; pref
   );
 }
 
-/* ───────────────────────── Work: stacking case cards ─────────────────── */
+/* ───────────────────────── Work: pinned case reel ────────────────────── */
 
 const CASES = [
+  { name: "Inesperado", tag: "Independent film", img: "cinema" },
   { name: "Encabritados", tag: "Brand & social", img: "horse" },
   { name: "The Melrose Garden", tag: "Brand & digital", img: "garden" },
   { name: "Chem Dry Infinity Clean", tag: "Growth & performance", img: "clean" },
 ];
 
+/**
+ * One pinned stage; scrolling plays the cases like a reel. Each new case
+ * opens from a ripple (a circle on desktop, a compositor-only slide on
+ * phones). Only the active index goes through React; the reveal itself is
+ * pure CSS driven by --t.
+ */
 export function Work() {
   const ref = useRef<HTMLElement>(null);
-  useReveal(ref);
+  const [active, setActive] = useState(0);
+  const n = CASES.length;
+  useScrollVar(ref, "pin", (p) => {
+    const t = p * (n - 1);
+    ref.current?.style.setProperty("--t", t.toFixed(4));
+    const idx = Math.min(n - 1, Math.floor(t + 0.45));
+    setActive((a) => (a === idx ? a : idx));
+  });
+
   return (
-    <section className="dc-work" id="work" ref={ref}>
-      <header className="dc-work__head">
-        <p className="dc-kicker" data-reveal>
-          Portfolio
-        </p>
-        <h2 className="dc-h2" data-reveal>
-          The footprints <em>we've helped shape</em>
-        </h2>
-      </header>
-
-      <div className="dc-stack">
-        <article className="dc-case dc-case--feature" style={{ "--i": 0 } as Vars}>
-          <div className="dc-case__media">
-            <img alt="" decoding="async" loading="lazy" src="assets/work/cinema.jpg" />
-          </div>
-          <div className="dc-case__body">
-            <p className="dc-case__tag">An independent film project</p>
-            <h3 className="dc-case__name">Inesperado</h3>
-            <dl className="dc-stats">
-              <div>
-                <dt>Theaters</dt>
-                <dd>
-                  <CountUp to={200} />
-                </dd>
-              </div>
-              <div>
-                <dt>Nationwide, opening week</dt>
-                <dd>
-                  <CountUp prefix="#" to={7} ms={900} />
-                </dd>
-              </div>
-              <div>
-                <dt>Box office (MXN)</dt>
-                <dd>
-                  <CountUp prefix="$" suffix="M+" to={10} ms={1100} />
-                </dd>
-              </div>
-            </dl>
-            <p className="dc-case__line">
-              With just 200 theaters, the film ranked #7 nationwide in its opening week, grossing over $10M MXN at the box office.
-            </p>
-          </div>
-        </article>
-
+    <section className="dc-reel" id="work" ref={ref} style={{ "--n": n } as Vars}>
+      <div className="dc-reel__stage">
         {CASES.map((c, i) => (
-          <article className="dc-case" key={c.name} style={{ "--i": i + 1 } as Vars}>
-            <div className="dc-case__media">
-              <img alt="" decoding="async" loading="lazy" src={`assets/work/${c.img}.jpg`} />
-            </div>
-            <div className="dc-case__body">
-              <p className="dc-case__tag">{c.tag}</p>
-              <h3 className="dc-case__name">{c.name}</h3>
-            </div>
-            <span className="dc-case__n" aria-hidden="true">
-              0{i + 2}
-            </span>
-          </article>
+          <figure className="dc-reel__slide" key={c.name} style={{ "--i": i } as Vars} aria-hidden="true">
+            <img alt="" decoding="async" loading={i === 0 ? "eager" : "lazy"} src={`assets/work/${c.img}.jpg`} />
+          </figure>
         ))}
+        <div className="dc-reel__shade" aria-hidden="true" />
+
+        <header className="dc-reel__head">
+          <p className="dc-kicker">Portfolio</p>
+          <h2 className="dc-reel__h2">
+            The footprints <em>we've helped shape</em>
+          </h2>
+        </header>
+
+        <p className="dc-reel__count" aria-hidden="true">
+          <span className="dc-reel__digits">
+            <span style={{ transform: `translate3d(0, ${-active}em, 0)` }}>
+              {CASES.map((_, i) => (
+                <b key={i}>0{i + 1}</b>
+              ))}
+            </span>
+          </span>
+          <i>/ 0{n}</i>
+        </p>
+
+        <div className="dc-reel__info">
+          {CASES.map((c, i) => (
+            <div className="dc-reel__case" data-on={active === i || undefined} key={c.name}>
+              <p className="dc-reel__tag">
+                <span>{c.tag}</span>
+              </p>
+              <h3 className="dc-reel__name">
+                <span>{c.name}</span>
+              </h3>
+              {i === 0 ? (
+                <dl className="dc-stats">
+                  <div>
+                    <dd>
+                      <CountUp to={200} />
+                    </dd>
+                    <dt>theaters</dt>
+                  </div>
+                  <div>
+                    <dd>
+                      <CountUp prefix="#" to={7} ms={900} />
+                    </dd>
+                    <dt>nationwide</dt>
+                  </div>
+                  <div>
+                    <dd>
+                      <CountUp prefix="$" suffix="M+" to={10} ms={1100} />
+                    </dd>
+                    <dt>MXN box office</dt>
+                  </div>
+                </dl>
+              ) : null}
+            </div>
+          ))}
+        </div>
+
+        <ol className="dc-reel__bar" aria-hidden="true">
+          {CASES.map((c, i) => (
+            <li key={c.name} style={{ "--i": i } as Vars}>
+              <i />
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -259,7 +286,7 @@ export function Impact() {
           <span>brands</span>
         </p>
         <p className="dc-impact__line" data-reveal>
-          Across the Americas and Europe, our strategies don't just create visibility. They drive measurable success.
+          Across the Americas and Europe. Visibility that turns into results.
         </p>
       </div>
     </section>
@@ -270,9 +297,9 @@ export function Impact() {
 
 const MANIFESTO = "We don't just manage campaigns. We become your marketing team.";
 const PERKS = [
-  "A full marketing department at your service",
-  "Experts in branding, strategy, design, media buying and community management",
-  "Personalized strategies designed to grow your business",
+  "Your full marketing department",
+  "Branding, strategy, design, media & community experts",
+  "Strategies built around your growth",
 ];
 
 export function About() {
@@ -291,7 +318,7 @@ export function About() {
           Meet the team <em>behind the magic</em>
         </h2>
         <p className="dc-about__lead" data-reveal>
-          We're a team of digital natives, strategists and creatives who specialize in turning marketing into measurable sales.
+          Digital natives, strategists and creatives turning marketing into sales.
         </p>
       </div>
 
@@ -337,15 +364,14 @@ export function Contact() {
         <h2 className="dc-h2" id="dc-contact-title" data-reveal>
           Let's start <em>your success story</em>
         </h2>
-        <p data-reveal>Tell us about your brand. We'll reply within one business day.</p>
         <ul className="dc-contact__lines" data-reveal>
           <li>
             <span>Email</span>
-            <a href="mailto:jon@dactilar.agency">jon@dactilar.agency</a>
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           </li>
           <li>
             <span>Prefer phone?</span>
-            <a href="tel:+525548220563">+52 55 4822 0563</a>
+            <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
           </li>
         </ul>
       </div>
@@ -357,7 +383,7 @@ export function Contact() {
           e.preventDefault();
           const f = new FormData(e.currentTarget);
           const body = `Name: ${f.get("name")}\nEmail: ${f.get("email")}\n\n${f.get("message")}`;
-          window.location.href = `mailto:jon@dactilar.agency?subject=${encodeURIComponent("New project · " + String(f.get("name") || ""))}&body=${encodeURIComponent(body)}`;
+          window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("New project · " + String(f.get("name") || ""))}&body=${encodeURIComponent(body)}`;
           setSent(true);
         }}
       >
@@ -391,13 +417,9 @@ export function Footer() {
       <div className="dc-footer__row">
         <span>© {new Date().getFullYear()} Dactilar Digital Agency</span>
         <nav aria-label="Social">
-          <a href="https://www.instagram.com/dactilar.agency/" target="_blank" rel="noreferrer">
-            Instagram
-          </a>
-          <a href="https://www.linkedin.com/company/dactilar-agencia-digital/" target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          <a href="mailto:jon@dactilar.agency">Email</a>
+          <a href={CONTACT.instagram}>Instagram</a>
+          <a href={CONTACT.linkedin}>LinkedIn</a>
+          <a href={`mailto:${CONTACT.email}`}>Email</a>
         </nav>
       </div>
     </footer>

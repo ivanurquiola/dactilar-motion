@@ -7,9 +7,9 @@ A motion redesign of [dactilar.agency](https://dactilar.agency/) that keeps the 
 ## What's inside
 
 - **Loader:** a fingerprint draws its ridges in time with the real load progress, then opens with a circular reveal.
-- **Hero film:** one continuous 15 s shot, cut into three scroll chapters. Darts hit a neon fingerprint, the camera dives into its ridges, and they turn into a city of light.
+- **Hero film:** one continuous 15 s shot, cut into three scroll chapters. Darts hit a neon fingerprint, the camera dives into its ridges, and they turn into a city of light, and its traffic keeps flowing as you scroll (an 8 s Seedance extension).
 - **Services:** a pinned horizontal rail on desktop and a swipe carousel on phones. Each card has a looping clip.
-- **Portfolio:** stacking sticky cards; Inesperado's numbers count up as they come into view.
+- **Portfolio:** a pinned reel. Each case opens from a ripple (a circle on desktop, a slide on phones), with rolling counters and progress bars.
 - **Impact:** a canvas globe with pins and arcs across the Americas and Europe.
 - **About:** a manifesto whose words light up as you scroll.
 - **Closing film:** a dart hits the centre of the print, scrubbed by scroll, followed by a contact form that opens an email.
@@ -34,3 +34,5 @@ npm run deploy    # build and publish dist/ to the gh-pages branch
 ```
 
 Stack: Vite, React 19 and TypeScript, with no animation libraries.
+
+> Contact details (email, phone, socials) are placeholders: edit `src/components/contact-data.ts`.
