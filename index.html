@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Dactilar · Strategies that make an impact</title>
+    <meta name="description" content="Dactilar is a digital agency: branding, strategy, design, media buying and community management. A full marketing department at your service." />
+    <meta property="og:title" content="Dactilar · Digital Agency" />
+    <meta property="og:description" content="Strategies that make an impact. Transforming ideas into unique digital experiences." />
+    <meta property="og:image" content="assets/film/hero-01-hd-poster.jpg" />
+    <meta name="theme-color" content="#20124d" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preload" href="fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/film/hero-01-hd-mobile-poster.jpg" as="image" media="(max-width: 860px)" />
+    <link rel="preload" href="assets/film/hero-01-hd-poster.jpg" as="image" media="(min-width: 861px)" />
+
+    <style>
+      html,body{margin:0;background:#20124d}
+      html.ld-lock,html.ld-lock body{overflow:hidden}
+      #ld{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;color:#fff;--p:0;
+        background:radial-gradient(60% 50% at 50% 46%,#2e1466 0%,#20124d 70%);
+        transition:transform 1s cubic-bezier(.76,0,.24,1)}
+      #ld.ld-out{transform:translate3d(0,-100%,0)}
+      .ld-in{display:flex;flex-direction:column;align-items:center;gap:22px;transition:opacity .45s,transform .6s cubic-bezier(.7,0,.84,0)}
+      #ld.ld-leave .ld-in{opacity:0;transform:translate3d(0,-24px,0)}
+      .ld-mark{width:clamp(88px,11vw,124px);height:auto;overflow:visible}
+      .ld-track path{stroke:rgba(255,255,255,.09)}
+      .ld-ring{stroke-dasharray:1;transition:stroke-dashoffset .5s cubic-bezier(.22,1,.36,1)}
+      .ld-r1{stroke-dashoffset:calc(1 - min(1, var(--p) * 1.25))}
+      .ld-r2{stroke-dashoffset:calc(1 - clamp(0, var(--p) * 1.6 - .6, 1))}
+      .ld-eye{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.2,1.8,.4,1) .12s}
+      .ld-dart{opacity:0;transform:translate(20px,-20px);transition:opacity .2s,transform .32s cubic-bezier(.5,0,.75,0)}
+      .ld-wave{fill:none;stroke:#ffcc33;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
+      #ld[data-done] .ld-dart{opacity:1;transform:none}
+      #ld[data-done] .ld-eye{transform:none}
+      #ld[data-done] .ld-wave{animation:ld-wave .9s cubic-bezier(.22,1,.36,1) .3s}
+      #ld[data-done] .ld-mark{animation:ld-hit .4s cubic-bezier(.22,1,.36,1) .3s}
+      @keyframes ld-wave{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(5)}}
+      @keyframes ld-hit{40%{transform:translate(-2px,2px) scale(.97)}}
+      .ld-word{margin:0;font-family:"Poppins",system-ui,sans-serif;font-weight:600;font-size:20px;letter-spacing:-.01em;line-height:1;overflow:hidden}
+      .ld-word i{display:inline-block;font-style:normal;transform:translateY(110%);animation:ld-up .8s cubic-bezier(.22,1,.36,1) .2s forwards}
+      .ld-word b{color:#ffcc33}
+      @keyframes ld-up{to{transform:none}}
+      .ld-count{margin-top:-10px;font-family:"Bebas Neue",Impact,sans-serif;font-size:13px;letter-spacing:.32em;padding-left:.32em;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums}
+      @media (prefers-reduced-motion:reduce){#ld{transition:opacity .4s}#ld.ld-out{transform:none;opacity:0}.ld-word i{animation:none;transform:none}#ld[data-done] .ld-wave,#ld[data-done] .ld-mark{animation:none}}
+    </style>
+    <script type="module" crossorigin src="/dactilar-motion/assets/index-Dqfa25GO.js"></script>
+    <link rel="stylesheet" crossorigin href="/dactilar-motion/assets/index-CRey58Nc.css">
+  </head>
+  <body>
+    <div id="ld" aria-hidden="true">
+      <div class="ld-in">
+        <svg class="ld-mark" viewBox="0 0 48 48" fill="none">
+          <defs><linearGradient id="ldg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff8a3d"/><stop offset=".55" stop-color="#ff3d77"/><stop offset="1" stop-color="#ffcc33"/></linearGradient></defs>
+          <g class="ld-track" stroke-linejoin="round"><path d="M8 7h14a17 17 0 0 1 0 34H8z" stroke-width="3.4"/><path d="M15 14.5h7a9.5 9.5 0 0 1 0 19h-7z" stroke-width="2.6"/></g>
+          <g stroke="url(#ldg)" stroke-linejoin="round" stroke-linecap="round"><path class="ld-ring ld-r1" pathLength="1" d="M8 7h14a17 17 0 0 1 0 34H8z" stroke-width="3.4"/><path class="ld-ring ld-r2" pathLength="1" d="M15 14.5h7a9.5 9.5 0 0 1 0 19h-7z" stroke-width="2.6"/></g>
+          <circle class="ld-wave" cx="21.5" cy="24" r="3.4"/>
+          <circle class="ld-eye" cx="21.5" cy="24" r="3.4" fill="#ffcc33"/>
+          <g class="ld-dart" stroke="#ffcc33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 21.5L42 6"/><path d="M42 6l-5.2.4M42 6l-.4 5.2"/></g>
+        </svg>
+        <p class="ld-word"><i>Dactilar<b>.</b></i></p>
+        <span class="ld-count">000</span>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script>
+      (function () {
+        var ld = document.getElementById("ld"), cnt = ld.querySelector(".ld-count");
+        document.documentElement.classList.add("ld-lock");
+        var seen = false; try { seen = sessionStorage.getItem("dc-ld3") === "1"; sessionStorage.setItem("dc-ld3", "1"); } catch (e) {}
+        var t0 = performance.now(), minMs = seen ? 500 : 1500, maxMs = 4500, target = 0.12, shown = 0, finished = false;
+        var bump = function (v) { target = Math.max(target, v); };
+        var small = matchMedia("(max-width: 860px)").matches;
+        var img = new Image(); img.onload = img.onerror = function () { bump(0.55); };
+        img.src = "assets/film/" + (small ? "hero-01-hd-mobile-poster.jpg" : "hero-01-hd-poster.jpg");
+        if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('40px "Bebas Neue"'), document.fonts.load('16px "Poppins"')]).then(function () { bump(0.8); }, function () { bump(0.8); });
+        else bump(0.8);
+        addEventListener("load", function () { bump(1); });
+        function tick(now) {
+          var el = now - t0;
+          var cap = Math.min(target, el / minMs);
+          if (el > maxMs) cap = 1;
+          shown += (cap - shown) * 0.12;
+          if (cap === 1 && shown > 0.995) shown = 1;
+          ld.style.setProperty("--p", shown.toFixed(3));
+          cnt.textContent = String(Math.round(shown * 100)).padStart(3, "0");
+          if (shown < 1) return requestAnimationFrame(tick);
+          if (finished) return; finished = true;
+          ld.setAttribute("data-done", "");
+          setTimeout(function () {
+            ld.classList.add("ld-leave");
+            setTimeout(function () {
+              ld.classList.add("ld-out");
+              document.documentElement.classList.remove("ld-lock");
+              setTimeout(function () { ld.remove(); }, 1100);
+            }, 360);
+          }, seen ? 500 : 950);
+        }
+        requestAnimationFrame(tick);
+      })();
+    </script>
+  </body>
+</html>
